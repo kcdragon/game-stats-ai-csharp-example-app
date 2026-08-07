@@ -11,22 +11,14 @@ The app exposes one endpoint. When a player unlocks an achievement, POST to it a
 
 ## Setup
 
-Put your account id in `appsettings.json`:
-
-```json
-"GameStats": {
-  "BaseUrl": "https://gamestats.ai",
-  "AccountId": "YOUR_ACCOUNT_ID"
-}
-```
-
-Store your server token with user secrets so it stays out of the repository:
+Store your account id and server token with user secrets so neither lives in the repository:
 
 ```sh
+dotnet user-secrets set "GameStats:AccountId" "your_account_id"
 dotnet user-secrets set "GameStats:Token" "server_your_token_here"
 ```
 
-In production, set it as the `GameStats__Token` environment variable instead.
+In production, set them as the `GameStats__AccountId` and `GameStats__Token` environment variables instead.
 
 ## Run
 
